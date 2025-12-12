@@ -1,0 +1,36 @@
+Task 1 
+
+SELECT id, date,
+YEAR(date) as y,
+MONTH(date)as m,
+DAY(date) as d
+FROM mydb.orders
+
+Task 2 
+
+SELECT id,
+date,
+date + INTERVAL 1 DAY  as data_plus_day
+FROM mydb.orders
+
+
+Task 3 
+
+SELECT id, 
+date,
+FLOOR(UNIX_TIMESTAMP(date)) as sec
+FROM mydb.orders
+
+Task 4 
+
+SELECT COUNT(*) AS count
+FROM mydb.orders
+WHERE date BETWEEN '1996-07-10 00:00:00' AND '1996-10-08 00:00:00';
+
+
+Task 5 
+
+SELECT id,
+date,
+JSON_OBJECT("id", id, "date", date) as json
+FROM mydb.orders
